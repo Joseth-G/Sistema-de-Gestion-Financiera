@@ -7,6 +7,7 @@ class Inicio (ft.Column):
         super().__init__()
         self.listaColores = Color().colorSwitch
 
+        #contenedor de ejemplo
         self.ganancia = ft.Container(
             padding=20,
             border_radius=15,
@@ -18,6 +19,9 @@ class Inicio (ft.Column):
                 ft.Text("$ 1 chillon", size=30, color=self.listaColores["negro"], text_align=ft.TextAlign.CENTER, weight=ft.FontWeight.BOLD)
             ])
         )
+
+        #para que la vista pueda ser scrolleable
+        self.scroll=ft.ScrollMode.ALWAYS
 
         self.controls = [
             ft.Row(controls=[]),

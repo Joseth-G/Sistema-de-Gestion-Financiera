@@ -50,6 +50,14 @@ def main(page: ft.Page):
             selected_icon=icono
         )
 
+    #función para crear cada botón de la barra de navegación
+    def crearBarBoton (icono, nombre):
+        return ft.NavigationRailDestination(
+            icon=icono,
+            label=nombre,
+            selected_icon=icono
+        )
+
     #función para crear la barra frontal de la aplicación
     def crearAppBar ():
         return ft.AppBar(
@@ -58,7 +66,7 @@ def main(page: ft.Page):
             bgcolor=listaColores["amarillo"]
         )
 
-    #función para crear botón de navegación
+    #crear lista de navegación
     drawer = ft.NavigationDrawer(
         on_change=cambioVista,
         controls=[
@@ -67,20 +75,52 @@ def main(page: ft.Page):
         ]
     )
 
+    #crear barra de navegación
+    rail = ft.NavigationRail(
+        on_change=cambioVista,
+        min_width= 50,
+        label_type=ft.NavigationRailLabelType.ALL,
+        destinations=[
+            crearBarBoton(icono=boton["icono"], nombre=boton["nombre"])
+            for boton in botonLista
+        ]
+    )
+
+    #crear vistas dependiendo del ancho de la ventana
+    def generarVistas (ruta):
+        if (page.window.width or 0) >= 600:
+            return ft.View(
+                route=ruta,
+                appbar=crearAppBar(),
+                controls=[
+                    ft.Row(
+                        expand=True,
+                        vertical_alignment=ft.CrossAxisAlignment.STRETCH,
+                        controls=[
+                            rail,
+                            ft.VerticalDivider(width=1),
+                            Inicio(page)
+                        ]
+                    )
+                ]
+            )
+
+        return ft.View(
+            route=ruta,
+            scroll=ft.ScrollMode.ALWAYS,
+            controls=[
+                crearAppBar(),
+                Inicio(page)
+            ],
+            drawer=drawer
+        )
+
     def route_change (route):
         page.views.clear()
 
         if page.route == "/":
             page.views.append(
-                ft.View(
-                    "/",
-                    scroll=ft.ScrollMode.ALWAYS,
-                    controls=[
-                        crearAppBar(),
-                        Inicio(page)
-                    ],
-                    drawer=drawer
-                )
+                generarVistas(ruta="/")
             )
         page.update()
 
