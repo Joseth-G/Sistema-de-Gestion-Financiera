@@ -3,6 +3,9 @@ import flet as ft
 #importar herramientas
 from tools.colores import Color
 
+#importar vistas
+from views.inicio import Inicio
+
 def main(page: ft.Page):
     page.title = "FMS"
     page.theme_mode = ft.ThemeMode.LIGHT
@@ -39,7 +42,7 @@ def main(page: ft.Page):
 
         page.go(switchMenu[index])
 
-    #función para crear cada botón de navegación
+    #función para crear cada botón de la lista de navegación
     def crearNavBoton (icono, nombre):
         return ft.NavigationDrawerDestination(
             icon=icono,
@@ -54,6 +57,41 @@ def main(page: ft.Page):
             center_title=True,
             bgcolor=listaColores["amarillo"]
         )
-    
+
+    #función para crear botón de navegación
+    drawer = ft.NavigationDrawer(
+        on_change=cambioVista,
+        controls=[
+            crearNavBoton(icono=boton["icono"], nombre=boton["nombre"])
+            for boton in botonLista
+        ]
+    )
+
+    def route_change (route):
+        page.views.clear()
+
+        if page.route == "/":
+            page.views.append(
+                ft.View(
+                    "/",
+                    scroll=ft.ScrollMode.ALWAYS,
+                    controls=[
+                        crearAppBar(),
+                        Inicio(page)
+                    ],
+                    drawer=drawer
+                )
+            )
+        page.update()
+
+    def view_pop (vista):
+        page.views.pop()
+        top_view = page.views[-1]
+        page.go(top_view.route)
+
+    page.on_route_change = route_change
+    page.on_view_pop = view_pop
+
+    page.go(page.route)
 
 ft.app(main)
