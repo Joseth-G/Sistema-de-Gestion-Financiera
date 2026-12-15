@@ -7,19 +7,6 @@ class Inicio (ft.Column):
         super().__init__()
         self.listaColores = Color().colorSwitch
 
-        #contenedor de ejemplo
-        self.ganancia = ft.Container(
-            padding=20,
-            border_radius=15,
-            bgcolor=self.listaColores["amarillo"],
-            width=300,
-            height=150,
-            content=ft.Column([
-                ft.Text("GANANCIA DEL MES", size=16, color=self.listaColores["azul"]),
-                ft.Text("$ 1 chillon", size=30, color=self.listaColores["negro"], text_align=ft.TextAlign.CENTER, weight=ft.FontWeight.BOLD)
-            ])
-        )
-
         self.listaGrid = [
             #precio 
             {
@@ -28,7 +15,7 @@ class Inicio (ft.Column):
                 "contenido": ft.Row(
                     alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                     controls=[
-                        ft.Text("Precio Dólar: 1000Bs.",color=self.listaColores["negro"]),
+                        ft.Text("Precio Dólar: 1000Bs.",color=self.listaColores["negro"], weight=ft.FontWeight.BOLD),
                         ft.ElevatedButton("Actualizar")
                     ]
                 )

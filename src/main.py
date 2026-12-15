@@ -5,6 +5,7 @@ from tools.colores import Color
 
 #importar vistas
 from views.inicio import Inicio
+from views.inventario import Inventario
 
 def main(page: ft.Page):
     page.title = "FMS"
@@ -87,7 +88,7 @@ def main(page: ft.Page):
     )
 
     #crear vistas dependiendo del ancho de la ventana
-    def generarVistas (ruta):
+    def generarVistas (ruta, clase):
         if (page.window.width or 0) >= 600:
             return ft.View(
                 route=ruta,
@@ -99,7 +100,7 @@ def main(page: ft.Page):
                         controls=[
                             rail,
                             ft.VerticalDivider(width=1),
-                            Inicio(page)
+                            clase(page)
                         ]
                     )
                 ]
@@ -110,7 +111,7 @@ def main(page: ft.Page):
             scroll=ft.ScrollMode.ALWAYS,
             controls=[
                 crearAppBar(),
-                Inicio(page)
+                clase(page)
             ],
             drawer=drawer
         )
@@ -120,8 +121,13 @@ def main(page: ft.Page):
 
         if page.route == "/":
             page.views.append(
-                generarVistas(ruta="/")
+                generarVistas(ruta="/", clase=Inicio)
             )
+        elif page.route == "/inventario":
+            page.views.append(
+                generarVistas(ruta="/inventario", clase=Inventario)
+            )
+        
         page.update()
 
     def view_pop (vista):
