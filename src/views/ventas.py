@@ -1,0 +1,323 @@
+import flet as ft
+
+from tools.colores import Color
+
+class Ventas (ft.Column):
+    def __init__ (self, page: ft.Page):
+        super().__init__()
+
+        self.listaColores = Color().colorSwitch
+
+        self.listaVentas = [
+            {
+                "fecha": "15/12/2026",
+                "ID": 1,
+                "lista_productos": [
+                    {
+                        "nombre": "Queso",
+                        "cantidad": 2,
+                        "precio": 2000
+                    },
+                    {
+                        "nombre": "Huevos",
+                        "cantidad": 15,
+                        "precio": 1000
+                    },
+                    {
+                        "nombre": "Pepito",
+                        "cantidad": 3,
+                        "precio": 600
+                    }
+                ],
+                "monto": 3600,
+                "imponible": 600,
+                "IVA": 36
+            },
+            {
+                "fecha": "15/12/2026",
+                "ID": 1,
+                "lista_productos": [
+                    {
+                        "nombre": "Queso",
+                        "cantidad": 2,
+                        "precio": 2000
+                    },
+                    {
+                        "nombre": "Huevos",
+                        "cantidad": 15,
+                        "precio": 1000
+                    },
+                    {
+                        "nombre": "Pepito",
+                        "cantidad": 3,
+                        "precio": 600
+                    }
+                ],
+                "monto": 3600,
+                "imponible": 600,
+                "IVA": 36
+            },
+            {
+                "fecha": "15/12/2026",
+                "ID": 1,
+                "lista_productos": [
+                    {
+                        "nombre": "Queso",
+                        "cantidad": 2,
+                        "precio": 2000
+                    },
+                    {
+                        "nombre": "Huevos",
+                        "cantidad": 15,
+                        "precio": 1000
+                    },
+                    {
+                        "nombre": "Pepito",
+                        "cantidad": 3,
+                        "precio": 600
+                    }
+                ],
+                "monto": 3600,
+                "imponible": 600,
+                "IVA": 36
+            },
+            {
+                "fecha": "15/12/2026",
+                "ID": 1,
+                "lista_productos": [
+                    {
+                        "nombre": "Queso",
+                        "cantidad": 2,
+                        "precio": 2000
+                    },
+                    {
+                        "nombre": "Huevos",
+                        "cantidad": 15,
+                        "precio": 1000
+                    },
+                    {
+                        "nombre": "Pepito",
+                        "cantidad": 3,
+                        "precio": 600
+                    }
+                ],
+                "monto": 3600,
+                "imponible": 600,
+                "IVA": 36
+            },
+            {
+                "fecha": "15/12/2026",
+                "ID": 1,
+                "lista_productos": [
+                    {
+                        "nombre": "Queso",
+                        "cantidad": 2,
+                        "precio": 2000
+                    },
+                    {
+                        "nombre": "Huevos",
+                        "cantidad": 15,
+                        "precio": 1000
+                    },
+                    {
+                        "nombre": "Pepito",
+                        "cantidad": 3,
+                        "precio": 600
+                    }
+                ],
+                "monto": 3600,
+                "imponible": 600,
+                "IVA": 36
+            },
+            {
+                "fecha": "15/12/2026",
+                "ID": 1,
+                "lista_productos": [
+                    {
+                        "nombre": "Queso",
+                        "cantidad": 2,
+                        "precio": 2000
+                    },
+                    {
+                        "nombre": "Huevos",
+                        "cantidad": 15,
+                        "precio": 1000
+                    },
+                    {
+                        "nombre": "Pepito",
+                        "cantidad": 3,
+                        "precio": 600
+                    }
+                ],
+                "monto": 3600,
+                "imponible": 600,
+                "IVA": 36
+            }
+        ]
+
+        #para que la vista pueda ser scrolleable
+        self.scroll=ft.ScrollMode.ALWAYS
+
+        #para que el ResponsiveRow pueda mostrarse en todos los dispositivos
+        self.expand=True
+
+        #fila de ventas para Android
+        self.filaVentas = ft.Column(
+            alignment=ft.MainAxisAlignment.CENTER,
+            controls=[
+                self.crearContenedor(page=page, objeto=venta)
+                for venta in self.listaVentas
+            ]
+        )
+
+        #tabla de ventas para Windows
+        self.tablaVentas = ft.DataTable(
+            bgcolor=self.listaColores["gris"],
+            border=ft.border.all(width=2, color=self.listaColores["azul"]),
+            expand=True,
+            border_radius=10,
+            horizontal_lines=ft.border.BorderSide(width=1, color=self.listaColores["azul"]),
+            columns=[
+                ft.DataColumn(ft.Text(value="Fecha", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="ID", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Lista de Productos", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Monto", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Imponible", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="IVA", color=self.listaColores["azul"])),
+            ],
+            rows=[
+                self.crearFila(objeto=venta)
+                for venta in self.listaVentas
+            ],
+            data_row_min_height=30,
+            data_row_max_height=float("inf")
+        )
+
+        self.controls = [
+            ft.Row(controls=[]),
+            ft.Row(
+                alignment=ft.MainAxisAlignment.CENTER,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                controls=[
+                    #para generar una barra de búsqueda con tamaño responsivo
+                    self.crearBarraBusqueda(tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(tamagno=800)
+                ]
+            ),
+            ft.Row(
+                adaptive=True,
+                alignment=ft.MainAxisAlignment.CENTER,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                controls=[
+                    #define el contenido dependiendo del dispositivo
+                    self.tablaVentas if (page.window.width or 0) >= 600 else self.filaVentas
+                ]
+            )
+        ]
+        
+    #generador de contenedores para la vista de Android
+    def crearContenedor (self, page, objeto):
+        fecha = objeto["fecha"]
+        id = objeto["ID"]
+        monto = objeto["monto"]
+        imponible = objeto["imponible"]
+        iva = objeto["IVA"]
+
+        return ft.Container(
+            bgcolor=self.listaColores["gris"],
+            width=350,
+            padding=10,
+            border_radius=15,
+            content=ft.Column(
+                alignment=ft.MainAxisAlignment.CENTER,
+                controls=[
+                    ft.Text(fecha, size=16, color=self.listaColores["azul"], weight=ft.FontWeight.BOLD),
+                    ft.Row([
+                        ft.Text("ID:", size=12, color=self.listaColores["azul"]),
+                        ft.Text(f"{id}", size=12, color=self.listaColores["azul"], weight=ft.FontWeight.BOLD)
+                    ]),
+                    ft.Row(
+                        alignment=ft.MainAxisAlignment.SPACE_EVENLY,
+                        controls=[ft.Button("Detalles",bgcolor=self.listaColores["amarillo"],color=self.listaColores["azul"]),
+                            ft.Column(
+                                    controls=[
+                                    ft.Row([
+                                        ft.Text("MONTO", weight=ft.FontWeight.BOLD),
+                                        ft.Text(f"{monto} Bs.")
+                                    ]),
+                                    ft.Row([
+                                        ft.Text("IMPONIBLE", weight=ft.FontWeight.BOLD),
+                                        ft.Text(f"{imponible} Bs.")
+                                    ]),
+                                    ft.Row([
+                                        ft.Text("IVA", weight=ft.FontWeight.BOLD),
+                                        ft.Text(f"{iva} Bs.")
+                                    ])
+                                ]
+                            )
+                        ]
+                    )
+                ]
+            )
+        )
+
+    #generador fila para la tabla de la vista de Windows
+    def crearFila (self, objeto):
+        fecha = objeto["fecha"]
+        id = objeto["ID"]
+        listaProductos = objeto["lista_productos"]
+        monto = objeto["monto"]
+        imponible = objeto["imponible"]
+        iva = objeto["IVA"]
+
+        return ft.DataRow([
+            ft.DataCell(ft.Text(
+                value=f"{fecha}",
+                color=self.listaColores["azul"]
+            )),
+            ft.DataCell(ft.Text(
+                value=f"{id}",
+                color=self.listaColores["amarillo"]
+            )),
+            ft.DataCell(ft.Column(
+                controls=[
+                    self.crearLista(producto)
+                    for producto in listaProductos
+                ]
+            )),
+            ft.DataCell(ft.Text(f"{monto} Bs.")),
+            ft.DataCell(ft.Text(f"{imponible} Bs.")),
+            ft.DataCell(ft.Text(f"{iva} Bs."))
+        ])
+
+    #generador lista de productos
+    def crearLista (self, producto):
+        cantidad = producto["cantidad"]
+        nombre = producto["nombre"]
+        precio = producto["precio"]
+
+        return ft.Row([
+            ft.Text(f"{cantidad}"),
+            ft.Text(nombre),
+            ft.Text(f"{precio}")
+        ])
+
+    #generador barra de búsqueda responsiva
+    def crearBarraBusqueda (self, tamagno):
+        return ft.Row(
+            spacing=12,
+            run_spacing=12,
+            controls=[
+                ft.Container(
+                    padding=10,
+                    width=tamagno,
+                    bgcolor=self.listaColores["amarillo"],
+                    border_radius=15,
+                    content=ft.Row([
+                        ft.Icon(ft.Icons.SEARCH, color=self.listaColores["gris"]),
+                        ft.TextField(hint_text="Ingrese fecha", border_width=0, expand=True),
+                        ft.Button(text="Buscar",bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"])
+                    ])
+                ),
+                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"])
+            ]
+        )

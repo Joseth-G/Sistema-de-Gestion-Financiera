@@ -73,9 +73,6 @@ class Inventario (ft.Column):
         #para que el ResponsiveRow pueda mostrarse en todos los dispositivos
         self.expand=True
 
-        #para generar una barra de búsqueda con tamaño responsivo
-        self.barraBusqueda = self.crearBarraBusqueda(tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(800)
-
         #fila de productos para Android
         self.filaProductos = ft.Column(
             alignment=ft.MainAxisAlignment.CENTER,
@@ -97,7 +94,7 @@ class Inventario (ft.Column):
                 ft.DataColumn(ft.Text(value="Tipo", color=self.listaColores["azul"])),
                 ft.DataColumn(ft.Text(value="Cantidad", color=self.listaColores["azul"])),
                 ft.DataColumn(ft.Text(value="Precio $", color=self.listaColores["azul"])),
-                ft.DataColumn(ft.Text(value="Precio Bs.", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Precio Bs.", color=self.listaColores["azul"]))
             ],
             rows=[
                 self.crearFila(objeto=producto)
@@ -113,7 +110,8 @@ class Inventario (ft.Column):
                 alignment=ft.MainAxisAlignment.CENTER,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
-                    self.barraBusqueda
+                    #para generar una barra de búsqueda con tamaño responsivo
+                    self.crearBarraBusqueda(tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(tamagno=800)
                 ]
             ),
             ft.Row(
@@ -201,11 +199,8 @@ class Inventario (ft.Column):
     #generador barra de búsqueda responsiva
     def crearBarraBusqueda (self, tamagno):
         return ft.Row(
-            spacing=12,
-            run_spacing=12,
             controls=[
                 ft.Container(
-                    col=11,
                     padding=10,
                     width=tamagno,
                     bgcolor=self.listaColores["amarillo"],
@@ -216,7 +211,6 @@ class Inventario (ft.Column):
                         ft.Button(text="Buscar", bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"])
                     ])
                 ),
-                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"], col=1)
-                
+                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"])        
             ]
         )

@@ -6,6 +6,7 @@ from tools.colores import Color
 #importar vistas
 from views.inicio import Inicio
 from views.inventario import Inventario
+from views.ventas import Ventas
 
 def main(page: ft.Page):
     page.title = "FMS"
@@ -18,7 +19,7 @@ def main(page: ft.Page):
     switchMenu = {
         0: "/",
         1: "/inventario",
-        2: "venta",
+        2: "/ventas",
     }
 
     #lista para el nombre y el ícono de cada vista, diseñado para la barra lateral
@@ -126,6 +127,10 @@ def main(page: ft.Page):
         elif page.route == "/inventario":
             page.views.append(
                 generarVistas(ruta="/inventario", clase=Inventario)
+            )
+        elif page.route == "/ventas":
+            page.views.append(
+                generarVistas(ruta="/ventas", clase=Ventas)
             )
         
         page.update()
