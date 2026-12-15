@@ -20,16 +20,73 @@ class Inicio (ft.Column):
             ])
         )
 
+        self.listaGrid = [
+            #precio 
+            {
+                "max": 12,
+                "fondo": self.listaColores["amarillo"],
+                "contenido": ft.Row(
+                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                    controls=[
+                        ft.Text("Precio Dólar: 1000Bs.",color=self.listaColores["negro"]),
+                        ft.ElevatedButton("Actualizar")
+                    ]
+                )
+            },
+            #ganancia
+            {
+                "max": 6,
+                "fondo": self.listaColores["gris"],
+                "contenido": ft.Column([
+                    ft.Text("GANANCIA DEL MES", size=16, color=self.listaColores["negro"]),
+                    ft.Text("$ 1 chillón", size=30, color=self.listaColores["azul"], text_align=ft.TextAlign.CENTER, weight=ft.FontWeight.BOLD)
+                ])
+            },
+            #pérdida
+            {
+                "max": 6,
+                "fondo": self.listaColores["gris"],
+                "contenido": ft.Column([
+                    ft.Text("PERDIDAS DEL MES", size=16, color=self.listaColores["negro"]),
+                    ft.Text("$ -1", size=30, color=self.listaColores["azul"], text_align=ft.TextAlign.CENTER, weight=ft.FontWeight.BOLD)
+                ])
+            },
+            #deuda 
+            {
+                "max": 12,
+                "fondo": self.listaColores["azul"],
+                "contenido": ft.Row(
+                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                    controls=[
+                        ft.Text("Próxima Deuda:", color=self.listaColores["amarillo"], weight=ft.FontWeight.BOLD),
+                        ft.Text("07/01 $13.40", color=self.listaColores["amarillo"])
+                    ]
+                )
+            }
+        ]
+
         #para que la vista pueda ser scrolleable
         self.scroll=ft.ScrollMode.ALWAYS
 
+        #para que el ResponsiveRow pueda mostrarse en todos los dispositivos
+        self.expand=True
+
         self.controls = [
-            ft.Row(controls=[]),
-            ft.Row(
-                adaptive=True,
-                alignment=ft.MainAxisAlignment.CENTER,
+            ft.ResponsiveRow(
+                spacing=12,
+                run_spacing=12,
                 controls=[
-                    self.ganancia
+                    self.generarContenedores(max=grid["max"], colorFondo=grid["fondo"], contenido=grid["contenido"])
+                    for grid in self.listaGrid
                 ]
             )
         ]
+
+    def generarContenedores (self, max, colorFondo, contenido):
+        return ft.Container(
+            col={"xs": 12, "md":max},
+            padding=16,
+            bgcolor=colorFondo,
+            border_radius=8,
+            content=contenido
+        )
