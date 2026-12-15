@@ -31,7 +31,14 @@ class Inventario (ft.Column):
                 "precio_bs": 560
             },
             {
-                "nombre": "Harina PAN",
+                "nombre": "Leche Condensada Deslactozada",
+                "tipo": "Comida",
+                "cantidad": 20,
+                "precio_usd": 2,
+                "precio_bs": 560
+            },
+            {
+                "nombre": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis gravida nibh ut odio cursus tincidunt. Mauris eu fermentum enim. Quisque eu metus odio. Nullam pretium congue dui, ut fermentum sapien tincidunt nec. Ut tortor tellus, rhoncus vitae augue a, vehicula tempus metus. Sed tincidunt mattis dignissim. Aenean fringilla, leo tristique volutpat faucibus, mauris purus efficitur ante, vel laoreet ex felis et nulla. Cras a enim eget arcu lobortis venenatis. Integer lobortis dictum feugiat. Mauris nec ipsum enim. Aliquam maximus dolor porttitor eros posuere ultrices. Vestibulum nec felis vitae odio semper congue eget id felis. In vel augue vitae turpis vulputate fringilla ut sed tellus.",
                 "tipo": "Comida",
                 "cantidad": 20,
                 "precio_usd": 2,
@@ -52,14 +59,7 @@ class Inventario (ft.Column):
                 "precio_bs": 560
             },
             {
-                "nombre": "Harina PAN",
-                "tipo": "Comida",
-                "cantidad": 20,
-                "precio_usd": 2,
-                "precio_bs": 560
-            },
-            {
-                "nombre": "Harina PAN",
+                "nombre": "Queso Mascarpone",
                 "tipo": "Comida",
                 "cantidad": 20,
                 "precio_usd": 2,
@@ -73,6 +73,37 @@ class Inventario (ft.Column):
 
         self.barraBusqueda = self.crearBarraBusqueda(tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(800)
 
+        self.filaProductos = ft.Column(
+            alignment=ft.MainAxisAlignment.CENTER,
+            controls=[
+                self.crearContenedor(page=page, objeto=producto)
+                for producto in self.listaProductos
+            ]
+        )
+
+        self.tablaProductos = ft.DataTable(
+            bgcolor=self.listaColores["gris"],
+            border=ft.border.all(width=2, color=self.listaColores["azul"]),
+            expand=True,
+            border_radius=10,
+            horizontal_lines=ft.border.BorderSide(width=1, color=self.listaColores["azul"]),
+            columns=[
+                ft.DataColumn(ft.Text(value="Nombre", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Tipo", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Cantidad", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Precio $", color=self.listaColores["azul"])),
+                ft.DataColumn(ft.Text(value="Precio Bs.", color=self.listaColores["azul"])),
+            ],
+            rows=[
+                self.crearFila(objeto=producto)
+                for producto in self.listaProductos
+            ],
+            data_row_min_height=30,
+            data_row_max_height=float("inf")
+        )
+
+        self.contenido = self.tablaProductos if (page.window.width or 0) >= 600 else self.filaProductos
+
         self.controls = [
             ft.Row(controls=[]),
             ft.Row(
@@ -80,6 +111,14 @@ class Inventario (ft.Column):
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
                     self.barraBusqueda
+                ]
+            ),
+            ft.Row(
+                adaptive=True,
+                alignment=ft.MainAxisAlignment.CENTER,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                controls=[
+                    self.contenido
                 ]
             )
         ]
@@ -93,35 +132,41 @@ class Inventario (ft.Column):
 
         return ft.Container(
             bgcolor=self.listaColores["gris"],
-            width=300,
+            width=350,
             padding=10,
             border_radius=15,
             content=ft.Column(
                 alignment=ft.MainAxisAlignment.CENTER,
                 controls=[
                     ft.Text(nombre, size=16, color=self.listaColores["azul"], weight=ft.FontWeight.BOLD),
-                    ft.Text(tipo, size=12, color=self.listaColores["negro"]),
                     ft.Row([
-                        ft.Text("CANTIDAD:", weight=ft.FontWeight.BOLD),
-                        ft.Text(f"${cantidad}")
+                        ft.Column([
+                            ft.Text(tipo, size=12, color=self.listaColores["negro"]),
+                            ft.Row([
+                                ft.Text("PRECIO:", weight=ft.FontWeight.BOLD),
+                                ft.Text(f"{precioUsd} $"),
+                                ft.Text(f"{precioBs} Bs.")
+                            ]),
+                        ]),
+                        ft.Column([
+                            ft.Row([
+                                ft.Text("CANTIDAD:", weight=ft.FontWeight.BOLD),
+                                ft.Text(f"{cantidad}")
+                            ]),
+                            ft.Row([
+                                ft.Button(
+                                    "Modificar",
+                                    bgcolor=self.listaColores["amarillo"],
+                                    color=self.listaColores["azul"]
+                                ),
+                                ft.Button(
+                                    "Eliminar",
+                                    bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
+                                    color=self.listaColores["azul"]
+                                )
+                            ])
+                        ]),
                     ]),
-                    ft.Row([
-                        ft.Text("PRECIO:", weight=ft.FontWeight.BOLD),
-                        ft.Text(f"{precioUsd} $"),
-                        ft.Text(f"{precioBs} Bs.")
-                    ]),
-                    ft.Row([
-                        ft.Button(
-                            "Modificar",
-                            bgcolor=self.listaColores["amarillo"],
-                            color=self.listaColores["azul"]
-                        ),
-                        ft.Button(
-                            "Eliminar",
-                            bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                            color=self.listaColores["azul"]
-                        )
-                    ])
                 ]
             )
         )
@@ -142,9 +187,9 @@ class Inventario (ft.Column):
                 value=tipo,
                 color=self.listaColores["amarillo"]
             )),
-            ft.DataCell(ft.Text(f"${cantidad}")),
-            ft.DataCell(ft.Text(f"${precioUsd}")),
-            ft.DataCell(ft.Text(f"${precioBs}"))
+            ft.DataCell(ft.Text(f"{cantidad}")),
+            ft.DataCell(ft.Text(f"{precioUsd} $")),
+            ft.DataCell(ft.Text(f"{precioBs} Bs."))
         ])
 
     def crearBarraBusqueda (self, tamagno):
