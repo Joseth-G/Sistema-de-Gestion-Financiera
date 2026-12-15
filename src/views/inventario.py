@@ -67,12 +67,16 @@ class Inventario (ft.Column):
             },
         ]
 
+        #para que la vista pueda ser scrolleable
         self.scroll=ft.ScrollMode.ALWAYS
 
+        #para que el ResponsiveRow pueda mostrarse en todos los dispositivos
         self.expand=True
 
+        #para generar una barra de búsqueda con tamaño responsivo
         self.barraBusqueda = self.crearBarraBusqueda(tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(800)
 
+        #fila de productos para Android
         self.filaProductos = ft.Column(
             alignment=ft.MainAxisAlignment.CENTER,
             controls=[
@@ -81,6 +85,7 @@ class Inventario (ft.Column):
             ]
         )
 
+        #tabla de productos para Windows
         self.tablaProductos = ft.DataTable(
             bgcolor=self.listaColores["gris"],
             border=ft.border.all(width=2, color=self.listaColores["azul"]),
@@ -102,8 +107,6 @@ class Inventario (ft.Column):
             data_row_max_height=float("inf")
         )
 
-        self.contenido = self.tablaProductos if (page.window.width or 0) >= 600 else self.filaProductos
-
         self.controls = [
             ft.Row(controls=[]),
             ft.Row(
@@ -118,11 +121,13 @@ class Inventario (ft.Column):
                 alignment=ft.MainAxisAlignment.CENTER,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
-                    self.contenido
+                    #define el contenido dependiendo del dispositivo
+                    self.tablaProductos if (page.window.width or 0) >= 600 else self.filaProductos
                 ]
             )
         ]
 
+    #generador de contenedores para la vista de Android
     def crearContenedor (self, page, objeto):
         nombre = objeto["nombre"]
         tipo = objeto["tipo"]
@@ -171,6 +176,7 @@ class Inventario (ft.Column):
             )
         )
 
+    #generador fila para la tabla de la vista de Windows
     def crearFila (self, objeto):
         nombre = objeto["nombre"]
         tipo = objeto["tipo"]
@@ -192,6 +198,7 @@ class Inventario (ft.Column):
             ft.DataCell(ft.Text(f"{precioBs} Bs."))
         ])
 
+    #generador barra de búsqueda responsiva
     def crearBarraBusqueda (self, tamagno):
         return ft.Row(
             spacing=12,
