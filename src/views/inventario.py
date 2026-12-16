@@ -139,48 +139,49 @@ class Inventario (ft.Column):
             content=ft.Column(
                 scroll=ft.ScrollMode.ALWAYS,
                 controls=[
-                ft.TextField(
-                    label="Nombre producto",
-                    expand=True,
-                    hint_text="Ingrese nombre del producto"
-                ),
-                ft.Button(
-                    text="Escanear código de barras",
-                    color=self.listaColores["amarillo"],
-                    bgcolor=self.listaColores["azul"]
-                ),
-                ft.Dropdown(
-                    expand=True,
-                    border=ft.InputBorder.UNDERLINE,
-                    enable_filter=True,
-                    editable=True,
-                    menu_height=250,
-                    label="Tipo de producto",
-                    options=[
-                        ft.DropdownOption(key=self.switchTipos[index]["nombre"])
-                        for index in self.switchTipos
-                    ]
-                ),
-                ft.TextField(
-                    label="Precio paquete",
-                    expand=True,
-                    hint_text="Ingrese precio del paquete",
-                    error_text="Debe tener 2 decimales"
-                ),
-                ft.TextField(
-                    label="Nuevo precio",
-                    expand=True,
-                    hint_text="Ingrese cantidad de productos"
-                ),
-                ft.Text("Precio sugerido: 1958.33 Bs."),
-                ft.TextField(
-                    label="Nuevo precio",
-                    expand=True,
-                    hint_text="Ingrese nuevo precio",
-                    error_text="Debe ser un número entero"
-                ),
-                ft.Text("Precio dólares: 2 $")
-            ]),
+                    ft.TextField(
+                        label="Nombre producto",
+                        expand=True,
+                        hint_text="Ingrese nombre del producto"
+                    ),
+                    ft.Button(
+                        text="Escanear código de barras",
+                        color=self.listaColores["amarillo"],
+                        bgcolor=self.listaColores["azul"]
+                    ),
+                    ft.Dropdown(
+                        expand=True,
+                        border=ft.InputBorder.UNDERLINE,
+                        enable_filter=True,
+                        editable=True,
+                        menu_height=250,
+                        label="Tipo de producto",
+                        options=[
+                            ft.DropdownOption(key=self.switchTipos[index]["nombre"])
+                            for index in self.switchTipos
+                        ]
+                    ),
+                    ft.TextField(
+                        label="Precio paquete",
+                        expand=True,
+                        hint_text="Ingrese precio del paquete",
+                        error_text="Debe tener 2 decimales"
+                    ),
+                    ft.TextField(
+                        label="Nuevo precio",
+                        expand=True,
+                        hint_text="Ingrese cantidad de productos"
+                    ),
+                    ft.Text("Precio sugerido: 1958.33 Bs."),
+                    ft.TextField(
+                        label="Nuevo precio",
+                        expand=True,
+                        hint_text="Ingrese nuevo precio",
+                        error_text="Debe ser un número entero"
+                    ),
+                    ft.Text("Precio dólares: 2 $")
+                ]
+            ),
             actions_alignment=ft.MainAxisAlignment.CENTER,
             actions=[
                 ft.TextButton("Añadir", on_click=lambda e: page.close(self.popupAgregar)),

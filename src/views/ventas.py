@@ -155,11 +155,110 @@ class Ventas (ft.Column):
             }
         ]
 
+        self.venta = [
+            {
+                "nombre": "Queso",
+                "cantidad": 2,
+                "precio": 2000
+            },
+            {
+                "nombre": "Huevos",
+                "cantidad": 15,
+                "precio": 1000
+            },
+            {
+                "nombre": "Pepito",
+                "cantidad": 3,
+                "precio": 600
+            }
+        ]
+
         #para que la vista pueda ser scrolleable
         self.scroll=ft.ScrollMode.ALWAYS
 
         #para que el ResponsiveRow pueda mostrarse en todos los dispositivos
         self.expand=True
+
+        #recuadro para ingresar nueva venta
+        self.popupAgregar = ft.AlertDialog(
+            modal=True,
+            scrollable=True,
+            title=ft.Text("Nueva Venta"),
+            content=ft.Column(
+                scroll=ft.ScrollMode.ALWAYS,
+                controls=[
+                    ft.Button(
+                        text="Escanear código de barras",
+                        color=self.listaColores["amarillo"],
+                        bgcolor=self.listaColores["azul"]
+                    ),
+                    ft.TextField(
+                        label="Cantidad",
+                        expand=True,
+                        hint_text="Ingrese cantidad de producto"
+                    ),
+                    ft.Button(
+                        text="Ingresar producto",
+                        color=self.listaColores["azul"],
+                        bgcolor=self.listaColores["gris"]
+                    ),
+                    ft.Divider(
+                        thickness=2,
+                        color=self.listaColores["azul"]
+                    ),
+                    ft.Column([
+                        ft.Row([
+                            ft.Text(f"{producto["cantidad"]}"),
+                            ft.Text(producto["nombre"]),
+                            ft.Text(f"{producto["precio"]}")
+                        ]) for producto in self.venta
+                    ]),
+                    ft.Text("Total: 3600 Bs. 3.6 $"),
+                    ft.Divider(
+                        thickness=2,
+                        color=self.listaColores["azul"]
+                    ),
+                    ft.Text("¿Es Deuda?"),
+                    ft.RadioGroup(ft.Row([
+                        ft.Radio(value="si", label="Sí"),
+                        ft.Radio(value="no", label="No")
+                    ])),
+                    ft.TextField(
+                        label="Nombre",
+                        expand=True,
+                        hint_text="Ingrese nombre del deudor"
+                    ),
+                    ft.Divider(
+                        thickness=2,
+                        color=self.listaColores["azul"]
+                    ),
+                    ft.Text("Pago", weight=ft.FontWeight.BOLD, color=self.listaColores["amarillo"]),
+                    ft.TextField(
+                        label="Bolívares (Punto, PM)",
+                        expand=True,
+                        hint_text="Ingrese pago en Bs."
+                    ),
+                    ft.Text("Falta: 1600 Bs. 1.6 $"),
+                    ft.TextField(
+                        label="Dólares",
+                        expand=True,
+                        hint_text="Ingrese pago en $"
+                    ),
+                    ft.Text("Falta: 1600 Bs. 1.6 $"),
+                    ft.TextField(
+                        label="Bolívares (Efectivo)",
+                        expand=True,
+                        hint_text="Ingrese pago en Bs."
+                    ),
+                    ft.Text("Falta: 1600 Bs. 1.6 $")
+                ]
+            ),
+            actions_alignment=ft.MainAxisAlignment.CENTER,
+            actions=[
+                ft.TextButton("Añadir", on_click=lambda e: page.close(self.popupAgregar)),
+                ft.TextButton("Cancelar", on_click=lambda e: page.close(self.popupAgregar))
+            ]
+        )
 
         #fila de ventas para Android
         self.filaVentas = ft.Column(
@@ -200,7 +299,7 @@ class Ventas (ft.Column):
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
                     #para generar una barra de búsqueda con tamaño responsivo
-                    self.crearBarraBusqueda(tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(tamagno=800)
+                    self.crearBarraBusqueda(page=page, tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(page=page, tamagno=800)
                 ]
             ),
             ft.Row(
@@ -302,7 +401,7 @@ class Ventas (ft.Column):
         ])
 
     #generador barra de búsqueda responsiva
-    def crearBarraBusqueda (self, tamagno):
+    def crearBarraBusqueda (self, page, tamagno):
         return ft.Row(
             spacing=12,
             run_spacing=12,
@@ -318,6 +417,6 @@ class Ventas (ft.Column):
                         ft.Button(text="Buscar",bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"])
                     ])
                 ),
-                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"])
+                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"], on_click=lambda e: page.open(self.popupAgregar))
             ]
         )
