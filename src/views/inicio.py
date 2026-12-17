@@ -7,6 +7,22 @@ class Inicio (ft.Column):
         super().__init__()
         self.listaColores = Color().colorSwitch
 
+        #recuadro para modificar precio del dólar
+        self.popupCambiar = ft.AlertDialog(
+            modal=True,
+            scrollable=True,
+            title=ft.Text("Actualizar Precio"),
+            content=ft.TextField(
+                label="Nuevo Precio",
+                hint_text="Ingrese nuevo precio"
+            ),
+            actions_alignment=ft.MainAxisAlignment.END,
+            actions=[
+                ft.TextButton("Actualizar", on_click=lambda e: page.close(self.popupCambiar)),
+                ft.TextButton("Cancelar", on_click=lambda e: page.close(self.popupCambiar))
+            ]
+        )
+
         self.listaGrid = [
             #precio 
             {
@@ -16,7 +32,7 @@ class Inicio (ft.Column):
                     alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                     controls=[
                         ft.Text("Precio Dólar: 1000Bs.",color=self.listaColores["negro"], weight=ft.FontWeight.BOLD),
-                        ft.ElevatedButton("Actualizar")
+                        ft.ElevatedButton("Actualizar", on_click=lambda e: page.open(self.popupCambiar))
                     ]
                 )
             },
