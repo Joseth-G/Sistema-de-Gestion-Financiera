@@ -18,8 +18,8 @@ class Inicio (ft.Column):
             ),
             actions_alignment=ft.MainAxisAlignment.END,
             actions=[
-                ft.TextButton("Actualizar", on_click=lambda e: page.close(self.popupCambiar)),
-                ft.TextButton("Cancelar", on_click=lambda e: page.close(self.popupCambiar))
+                ft.TextButton("Actualizar", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog())
             ]
         )
 
@@ -32,7 +32,7 @@ class Inicio (ft.Column):
                     alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                     controls=[
                         ft.Text("Precio Dólar: 1000Bs.",color=self.listaColores["negro"], weight=ft.FontWeight.BOLD),
-                        ft.ElevatedButton("Actualizar", on_click=lambda e: page.open(self.popupCambiar))
+                        ft.Button(content="Actualizar", on_click=lambda e: page.show_dialog(self.popupCambiar))
                     ]
                 )
             },

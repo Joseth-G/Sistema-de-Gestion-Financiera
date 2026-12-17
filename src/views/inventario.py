@@ -145,19 +145,17 @@ class Inventario (ft.Column):
                         hint_text="Ingrese nombre del producto"
                     ),
                     ft.Button(
-                        text="Escanear código de barras",
-                        color=self.listaColores["amarillo"],
+                        content="Escanear código de barras",
+                        style=ft.ButtonStyle(self.listaColores["amarillo"]),
                         bgcolor=self.listaColores["azul"]
                     ),
                     ft.Dropdown(
-                        expand=True,
-                        border=ft.InputBorder.UNDERLINE,
                         enable_filter=True,
                         editable=True,
                         menu_height=250,
                         label="Tipo de producto",
                         options=[
-                            ft.DropdownOption(key=self.switchTipos[index]["nombre"])
+                            ft.DropdownOption(key=self.switchTipos[index]["nombre"], text=self.switchTipos[index]["nombre"])
                             for index in self.switchTipos
                         ]
                     ),
@@ -165,7 +163,7 @@ class Inventario (ft.Column):
                         label="Precio paquete",
                         expand=True,
                         hint_text="Ingrese precio del paquete",
-                        error_text="Debe tener 2 decimales"
+                        error="Debe tener 2 decimales"
                     ),
                     ft.TextField(
                         label="Nuevo precio",
@@ -177,15 +175,15 @@ class Inventario (ft.Column):
                         label="Nuevo precio",
                         expand=True,
                         hint_text="Ingrese nuevo precio",
-                        error_text="Debe ser un número entero"
+                        error="Debe ser un número entero"
                     ),
                     ft.Text("Precio dólares: 2 $")
                 ]
             ),
             actions_alignment=ft.MainAxisAlignment.CENTER,
             actions=[
-                ft.TextButton("Añadir", on_click=lambda e: page.close(self.popupAgregar)),
-                ft.TextButton("Cancelar", on_click=lambda e: page.close(self.popupAgregar))
+                ft.TextButton("Añadir", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog())
             ]
         )
 
@@ -199,7 +197,7 @@ class Inventario (ft.Column):
                     label="Precio paquete",
                     expand=True,
                     hint_text="Ingrese precio del paquete",
-                    error_text="Debe tenero 2 decimales"
+                    error="Debe tenero 2 decimales"
                 ),
                 ft.TextField(
                     label="Cantidad productos",
@@ -211,13 +209,13 @@ class Inventario (ft.Column):
                     label="Nuevo precio",
                     expand=True,
                     hint_text="Ingrese nuevo precio",
-                    error_text="Debe ser un número entero"
+                    error="Debe ser un número entero"
                 )
             ]),
             actions_alignment=ft.MainAxisAlignment.END,
             actions=[
-                ft.TextButton("Actualizar", on_click=lambda e: page.close(self.popupModificar)),
-                ft.TextButton("Cancelar", on_click=lambda e: page.close(self.popupModificar)),
+                ft.TextButton("Actualizar", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog()),
             ]
         )
 
@@ -229,14 +227,14 @@ class Inventario (ft.Column):
             content=ft.Text("¿Está seguro de que desea eliminar este producto"),
             actions_alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             actions=[
-                ft.TextButton("Cancelar", on_click=lambda e: page.close(self.popupEliminar)),
-                ft.TextButton("Eliminar", on_click=lambda e: page.close(self.popupEliminar)),
+                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Eliminar", on_click=lambda e: page.pop_dialog()),
             ]
         )
 
         #botones que se repiten en varias partes del código
-        self.botonModificar = ft.Button("Modificar", bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"], on_click=lambda e: page.open(self.popupModificar))
-        self.botonEliminar = ft.Button("Eliminar", bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST, color=self.listaColores["azul"], on_click=lambda e: page.open(self.popupEliminar))
+        self.botonModificar = ft.Button("Modificar", bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"], on_click=lambda e: page.show_dialog(self.popupModificar))
+        self.botonEliminar = ft.Button("Eliminar", bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST, color=self.listaColores["azul"], on_click=lambda e: page.show_dialog(self.popupEliminar))
 
         #fila de productos para Android
         self.filaProductos = ft.Column(
@@ -250,7 +248,7 @@ class Inventario (ft.Column):
         #tabla de productos para Windows
         self.tablaProductos = ft.DataTable(
             bgcolor=self.listaColores["gris"],
-            border=ft.border.all(width=2, color=self.listaColores["azul"]),
+            border=ft.Border.all(width=2, color=self.listaColores["azul"]),
             expand=True,
             border_radius=10,
             horizontal_lines=ft.border.BorderSide(width=1, color=self.listaColores["azul"]),
@@ -278,7 +276,7 @@ class Inventario (ft.Column):
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
                     #para generar una barra de búsqueda con tamaño responsivo
-                    self.crearBarraBusqueda(page=page,tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(page=page,tamagno=800)
+                    self.crearBarraBusqueda(page=page,tamagno=200) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(page=page,tamagno=800)
                 ]
             ),
             ft.Row(
@@ -302,7 +300,7 @@ class Inventario (ft.Column):
 
         return ft.Container(
             bgcolor=self.listaColores["gris"],
-            width=350,
+            width=300,
             padding=10,
             border_radius=15,
             content=ft.Column(
@@ -323,7 +321,7 @@ class Inventario (ft.Column):
                                 ft.Text("CANTIDAD:", weight=ft.FontWeight.BOLD),
                                 ft.Text(f"{cantidad}")
                             ]),
-                            ft.Row([
+                            ft.Column([
                                 self.botonModificar,
                                 self.botonEliminar
                             ])
@@ -374,10 +372,10 @@ class Inventario (ft.Column):
                     border_radius=15,
                     content=ft.Row([
                         ft.Icon(ft.Icons.SEARCH, color=self.listaColores["gris"]),
-                        ft.TextField(hint_text="Ingrese nombre", border_width=0, expand=True),
-                        ft.Button(text="Buscar", bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"])
+                        ft.TextField(hint_text="Ingrese nombre", border=ft.NoInputBorder(), expand=True),
+                        ft.Button(content="Buscar", bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"])
                     ])
                 ),
-                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"], on_click=lambda e: page.open(self.popupAgregar))        
+                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"], on_click=lambda e: page.show_dialog(self.popupAgregar))        
             ]
         )

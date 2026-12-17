@@ -42,7 +42,7 @@ def main(page: ft.Page):
     def cambioVista (e):
         index = e.control.selected_index
 
-        page.go(switchMenu[index])
+        page.navigate(switchMenu[index])
 
     #función para crear cada botón de la lista de navegación
     def crearNavBoton (icono, nombre):
@@ -109,15 +109,17 @@ def main(page: ft.Page):
 
         return ft.View(
             route=ruta,
-            scroll=ft.ScrollMode.ALWAYS,
+            appbar=crearAppBar(),
             controls=[
-                crearAppBar(),
                 clase(page)
             ],
             drawer=drawer
         )
 
-    def route_change (route):
+    def route_change (e=None):
+        indice=next((i for i, r in switchMenu.items() if r==page.route), 0)
+        rail.selected_index = drawer.selected_index = indice
+
         page.views.clear()
 
         if page.route == "/":
@@ -138,11 +140,11 @@ def main(page: ft.Page):
     def view_pop (vista):
         page.views.pop()
         top_view = page.views[-1]
-        page.go(top_view.route)
+        page.navigate(top_view.route)
 
     page.on_route_change = route_change
     page.on_view_pop = view_pop
 
-    page.go(page.route)
+    route_change()
 
-ft.app(main)
+ft.run(main)

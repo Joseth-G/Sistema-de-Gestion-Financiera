@@ -188,7 +188,7 @@ class Ventas (ft.Column):
                 scroll=ft.ScrollMode.ALWAYS,
                 controls=[
                     ft.Button(
-                        text="Escanear código de barras",
+                        content="Escanear código de barras",
                         color=self.listaColores["amarillo"],
                         bgcolor=self.listaColores["azul"]
                     ),
@@ -198,7 +198,7 @@ class Ventas (ft.Column):
                         hint_text="Ingrese cantidad de producto"
                     ),
                     ft.Button(
-                        text="Ingresar producto",
+                        content="Ingresar producto",
                         color=self.listaColores["azul"],
                         bgcolor=self.listaColores["gris"]
                     ),
@@ -255,8 +255,8 @@ class Ventas (ft.Column):
             ),
             actions_alignment=ft.MainAxisAlignment.CENTER,
             actions=[
-                ft.TextButton("Añadir", on_click=lambda e: page.close(self.popupAgregar)),
-                ft.TextButton("Cancelar", on_click=lambda e: page.close(self.popupAgregar))
+                ft.TextButton("Añadir", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog())
             ]
         )
 
@@ -272,7 +272,7 @@ class Ventas (ft.Column):
         #tabla de ventas para Windows
         self.tablaVentas = ft.DataTable(
             bgcolor=self.listaColores["gris"],
-            border=ft.border.all(width=2, color=self.listaColores["azul"]),
+            border=ft.Border.all(width=2, color=self.listaColores["azul"]),
             expand=True,
             border_radius=10,
             horizontal_lines=ft.border.BorderSide(width=1, color=self.listaColores["azul"]),
@@ -299,7 +299,7 @@ class Ventas (ft.Column):
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
                     #para generar una barra de búsqueda con tamaño responsivo
-                    self.crearBarraBusqueda(page=page, tamagno=300) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(page=page, tamagno=800)
+                    self.crearBarraBusqueda(page=page, tamagno=200) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(page=page, tamagno=800)
                 ]
             ),
             ft.Row(
@@ -323,7 +323,7 @@ class Ventas (ft.Column):
 
         return ft.Container(
             bgcolor=self.listaColores["gris"],
-            width=350,
+            width=300,
             padding=10,
             border_radius=15,
             content=ft.Column(
@@ -413,10 +413,10 @@ class Ventas (ft.Column):
                     border_radius=15,
                     content=ft.Row([
                         ft.Icon(ft.Icons.SEARCH, color=self.listaColores["gris"]),
-                        ft.TextField(hint_text="Ingrese fecha", border_width=0, expand=True),
-                        ft.Button(text="Buscar",bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"])
+                        ft.TextField(hint_text="Ingrese fecha", border=ft.NoInputBorder(), expand=True),
+                        ft.Button(content="Buscar",bgcolor=self.listaColores["amarillo"], color=self.listaColores["azul"])
                     ])
                 ),
-                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"], on_click=lambda e: page.open(self.popupAgregar))
+                ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"], on_click=lambda e: page.show_dialog(self.popupAgregar))
             ]
         )
