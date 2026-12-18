@@ -1,12 +1,16 @@
 import flet as ft
 
 from tools.colores import Color
+from tools.escaner import Escaner
 
 class Inventario (ft.Column):
     def __init__ (self, page: ft.Page):
         super().__init__()
 
         self.listaColores = Color().colorSwitch
+
+        self.lector = Escaner(page)
+        self.codigoBarras = ft.TextField(label="Código de barras")
 
         self.listaProductos = [
             {
@@ -119,7 +123,7 @@ class Inventario (ft.Column):
                 "excento": True
             },
             10: {
-                "nombre": "Visutería y Juguetes",
+                "nombre": "Bisutería y Juguetes",
                 "porcen_ganancia": 50,
                 "excento": False
             },
@@ -147,8 +151,10 @@ class Inventario (ft.Column):
                     ft.Button(
                         content="Escanear código de barras",
                         style=ft.ButtonStyle(self.listaColores["amarillo"]),
-                        bgcolor=self.listaColores["azul"]
+                        bgcolor=self.listaColores["azul"],
+                        on_click=lambda e: page.run_task(self.lector.abrirLector, self.recibirCodigo) if (page.window.width or 0) < 600 else None
                     ),
+                    self.codigoBarras,
                     ft.Dropdown(
                         enable_filter=True,
                         editable=True,
@@ -379,3 +385,7 @@ class Inventario (ft.Column):
                 ft.FloatingActionButton(icon=ft.Icons.ADD, bgcolor=self.listaColores["amarillo"], on_click=lambda e: page.show_dialog(self.popupAgregar))        
             ]
         )
+
+    def recibirCodigo (self, codigo):
+        self.codigoBarras.value = codigo
+        self.codigoBarras.update()
