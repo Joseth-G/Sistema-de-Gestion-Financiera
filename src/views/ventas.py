@@ -308,6 +308,10 @@ class Ventas (ft.Column):
                     self.crearBarraBusqueda(page=page, tamagno=200) if (page.window.width or 0) < 600 else self.crearBarraBusqueda(page=page, tamagno=800)
                 ]
             ),
+            ft.TextButton(
+                content="Exportar en Exel: Diciembre de 2026",
+                style=ft.ButtonStyle(color=self.listaColores["amarillo"], bgcolor=self.listaColores["azul"])
+            ),
             ft.Row(
                 adaptive=True,
                 alignment=ft.MainAxisAlignment.CENTER,

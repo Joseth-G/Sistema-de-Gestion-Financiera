@@ -1,25 +1,42 @@
 import flet as ft
+import sqlite3
 
 from tools.colores import Color
+from tools.rutaBD import obtenerBdPath
 
 class Inicio (ft.Column):
     def __init__ (self, page: ft.Page):
         super().__init__()
         self.listaColores = Color().colorSwitch
 
+        self.BdPath = obtenerBdPath()
+
+        self.crearBaseDolar()
+
+        self.precioDolarGuardado = self.leerValorPrecioDolar()
+        self.precioDolar = self.precioDolarGuardado if self.precioDolarGuardado is not None else 500
+
+        self.contenidoPrecio = ft.Text(value=f"Precio Dólar: {self.precioDolar} Bs.", color=self.listaColores["negro"], weight=ft.FontWeight.BOLD)
+        
+        self.campoNuevoPrecio = ft.TextField(
+            label="Nuevo Precio",
+            hint_text="Ingrese nuevo precio",
+            keyboard_type=ft.KeyboardType.NUMBER,
+            autofocus=True,
+            input_filter=ft.NumbersOnlyInputFilter(),
+            on_submit=lambda e: self.actualizarPrecio(page)
+        )
+
         #recuadro para modificar precio del dólar
         self.popupCambiar = ft.AlertDialog(
             modal=True,
             scrollable=True,
             title=ft.Text("Actualizar Precio"),
-            content=ft.TextField(
-                label="Nuevo Precio",
-                hint_text="Ingrese nuevo precio"
-            ),
+            content=self.campoNuevoPrecio,
             actions_alignment=ft.MainAxisAlignment.END,
             actions=[
-                ft.TextButton("Actualizar", on_click=lambda e: page.pop_dialog()),
-                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog())
+                ft.TextButton("Actualizar", on_click=lambda e: self.actualizarPrecio(page)),
+                ft.TextButton("Cancelar", on_click=lambda e: self.cancelarActualizarPrecio(page))
             ]
         )
 
@@ -31,7 +48,7 @@ class Inicio (ft.Column):
                 "contenido": ft.Row(
                     alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                     controls=[
-                        ft.Text("Precio Dólar: 1000Bs.",color=self.listaColores["negro"], weight=ft.FontWeight.BOLD),
+                        self.contenidoPrecio,
                         ft.Button(content="Actualizar", on_click=lambda e: page.show_dialog(self.popupCambiar))
                     ]
                 )
@@ -93,3 +110,68 @@ class Inicio (ft.Column):
             border_radius=8,
             content=contenido
         )
+
+    #funciones para actualizar los precios
+    def actualizarPrecio (self, page):
+        texto = (self.campoNuevoPrecio.value or "").strip()
+
+        if not (texto.isascii() and texto.isdigit()) or int(texto) <= 0:
+            self.campoNuevoPrecio.error = "Ingrese un número entero mayor que 0"
+            self.campoNuevoPrecio.update()
+            return
+
+        self.precioDolar = int(texto)
+        self.contenidoPrecio.value = f"Precio Dólar: {self.precioDolar} Bs."
+        self.contenidoPrecio.update()
+
+        self.insertarValorBaseDolar(valor=self.precioDolar)
+        
+        self.campoNuevoPrecio.value = ""
+        self.campoNuevoPrecio.error = None
+        page.pop_dialog()
+
+    def cancelarActualizarPrecio (self, page):
+        self.campoNuevoPrecio.value = ""
+        self.campoNuevoPrecio.error = None
+        page.pop_dialog()
+
+    #función para crear la base de datos
+    def crearBaseDolar (self):
+        conn = sqlite3.connect(self.BdPath)
+        
+        c = conn.cursor()
+
+        c.execute("CREATE TABLE IF NOT EXISTS Dolar(valor INTEGER)")
+        
+        conn.commit()
+        conn.close()
+
+    #función para insertar nuevo valor del dólar
+    def insertarValorBaseDolar (self, valor: int):
+        conn = sqlite3.connect(self.BdPath)
+
+        c = conn.cursor()
+
+        c.execute("INSERT INTO Dolar ('valor') VALUES (?)", (valor,))
+
+        conn.commit()
+        conn.close()
+
+    #función para leer el valor del dólar en la base de datos
+    def leerValorPrecioDolar (self):
+        conn = sqlite3.connect(self.BdPath)
+
+        c = conn.cursor()
+
+        c.execute("SELECT * FROM Dolar ORDER BY rowid DESC LIMIT 1")
+
+        #esto recibe una tupla
+        fila = c.fetchone()
+
+        conn.commit()
+        conn.close()
+
+        if fila is None:
+            return None
+
+        return fila[0]
