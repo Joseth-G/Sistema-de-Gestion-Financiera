@@ -3,6 +3,7 @@ import sqlite3
 
 from tools.colores import Color
 from tools.rutaBD import obtenerBdPath
+from tools.leerBD import leerValorPrecioDolar
 
 class Inicio (ft.Column):
     def __init__ (self, page: ft.Page):
@@ -12,8 +13,9 @@ class Inicio (ft.Column):
         self.BdPath = obtenerBdPath()
 
         self.crearBaseDolar()
+        self.crearBaseInventario()
 
-        self.precioDolarGuardado = self.leerValorPrecioDolar()
+        self.precioDolarGuardado = leerValorPrecioDolar(self.BdPath)
         self.precioDolar = self.precioDolarGuardado if self.precioDolarGuardado is not None else 500
 
         self.contenidoPrecio = ft.Text(value=f"Precio Dólar: {self.precioDolar} Bs.", color=self.listaColores["negro"], weight=ft.FontWeight.BOLD)
@@ -135,7 +137,7 @@ class Inicio (ft.Column):
         self.campoNuevoPrecio.error = None
         page.pop_dialog()
 
-    #función para crear la base de datos
+    #función para crear la base de datos de dólares
     def crearBaseDolar (self):
         conn = sqlite3.connect(self.BdPath)
         
@@ -156,22 +158,21 @@ class Inicio (ft.Column):
 
         conn.commit()
         conn.close()
-
-    #función para leer el valor del dólar en la base de datos
-    def leerValorPrecioDolar (self):
+    
+    #función para crear la base de datos de inventario
+    def crearBaseInventario (self):
         conn = sqlite3.connect(self.BdPath)
 
         c = conn.cursor()
 
-        c.execute("SELECT * FROM Dolar ORDER BY rowid DESC LIMIT 1")
-
-        #esto recibe una tupla
-        fila = c.fetchone()
+        c.execute("""CREATE TABLE IF NOT EXISTS Inventario(
+            id INTEGER,
+            nombre TEXT,
+            tipo TEXT,
+            cantidad INTEGER,
+            precio INTEGER,
+            excento TEXT
+        )""")
 
         conn.commit()
         conn.close()
-
-        if fila is None:
-            return None
-
-        return fila[0]
